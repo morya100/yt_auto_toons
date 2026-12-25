@@ -1,0 +1,31 @@
+name: Auto Upload YouTube Shorts
+
+on:
+  schedule:
+    # Runs every 30 minutes automatically (UTC)
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  upload-shorts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run YouTube Shorts Auto Uploader
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          SPREADSHEET_ID: "1i3KepthgoJQxIx6F6UC93uTWhd9IL7TXFAGSNTvTo1s"
+          DRIVE_FOLDER_ID: "1jQQdZQ9_ESlBssg3YRj3pI-nz1CZmsa7"
+        run: python youtube_auto_uploader.py
