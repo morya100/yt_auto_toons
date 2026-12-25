@@ -26,6 +26,6 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-          SPREADSHEET_ID: "1bF4NlH-drvrokrAD0yBLVbKFToK6TchbMYFnX3qz1NM"
-          DRIVE_FOLDER_ID: "1PN-vIJfmLuX2xRx3uOFBmgGgleIcbslC"
+          SPREADSHEET_ID: "1i3KepthgoJQxIx6F6UC93uTWhd9IL7TXFAGSNTvTo1s"
+          DRIVE_FOLDER_ID: "1jQQdZQ9_ESlBssg3YRj3pI-nz1CZmsa7"
         run: python youtube_auto_uploader.py
